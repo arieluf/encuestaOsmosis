@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encuesta de Itemizado de Infraestructura</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #0056b3;
+            text-align: center;
+            border-bottom: 2px solid #0056b3;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            text-align: center;
+            margin-bottom: 30px;
+            font-style: italic;
+            color: #666;
+        }
+
+        fieldset {
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 20px;
+            background-color: #fafafa;
+        }
+
+        legend {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #0056b3;
+            padding: 0 10px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box; /* Asegura que el padding no aumente el ancho */
+            font-size: 1em;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        select {
+            appearance: none; /* Quitar estilo nativo en algunos navegadores */
+            background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23007bff%22%20d%3D%22M287%20251.6c-4.5%204.5-10.9%207-17.5%207s-13-2.5-17.5-7L146.2%20138.8%2040.4%20251.6c-4.5%204.5-10.9%207-17.5%207s-13-2.5-17.5-7c-9.5-9.5-9.5-25%200-34.5L138.8%207c4.5-4.5%2010.9-7%2017.5-7s13%202.5%2017.5%207l126.3%20126.3c9.5%209.5%209.5%2025%200%2034.5z%22%2F%3E%3C%2Fsvg%3E');
+            background-repeat: no-repeat;
+            background-position: right 10px top 50%;
+            background-size: 10px auto;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+            outline: none;
+        }
+
+        button[type="submit"] {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1.2em;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: background-color 0.3s ease;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #218838;
+        }
+
+        /* Estilo para inputs no válidos */
+        input:invalid:not(:placeholder-shown),
+        textarea:invalid:not(:placeholder-shown),
+        select:invalid:not([value=""]) {
+            border-color: red;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📋 Encuesta Itemizado de Verificación</h1>
+        <p>Por favor, complete los siguientes puntos de verificación de la infraestructura.</p>
+
+        <form id="itemizadoForm" action="https://formspree.io/f/manlrrrk" method="POST">
+            <fieldset>
+                <legend>I. Antecedentes Generales y Contexto</legend>
+                <label for="1_1">1.1 Identificación Infraestructura:</label>
+                <input type="text" id="1_1" name="Identificacion_Infraestructura" required>
+
+                <label for="1_2">1.2 Localidad, Región:</label>
+                <input type="text" id="1_2" name="Localidad_Region" required>
+
+                <label for="1_3">1.3 Capacidad de Producción:</label>
+                <input type="text" id="1_3" name="Capacidad_Produccion" required placeholder="Ej: 100 L/s">
+
+                <label for="1_4">1.4 RUT de la Empresa Sanitaria:</label>
+                <input type="text" id="1_4" name="RUT_Empresa" required pattern="\d{7,8}-[\dkK]" title="Formato: 99999999-K">
+
+                <label for="1_5">1.5 Tipo de Planta (Captación):</label>
+                <input type="text" id="1_5" name="Tipo_Planta" required>
+
+                <label for="1_6">1.6 Porcentaje de Descarte (Rechazo):</label>
+                <input type="number" id="1_6" name="Porcentaje_Descarte" required min="0" max="100" placeholder="0-100">
+            </fieldset>
+
+            <fieldset>
+                <legend>II. Pre-Tratamiento</legend>
+                <label for="2_1">2.1 Presencia de Filtro de Arena:</label>
+                <select id="2_1" name="Filtro_Arena" required>
+                    <option value="">Seleccione</option>
+                    <option value="Si">Sí</option>
+                    <option value="No">No</option>
+                </select>
+
+                <label for="2_2">2.2 Número de Unidades Filtro Cartucho:</label>
+                <input type="number" id="2_2" name="Num_Filtro_Cartucho" required min="0" placeholder="Ej: 2">
+
+                <label for="2_3">2.3 Presión de Entrada/Salida Filtros Multimedia As (bar):</label>
+                <input type="text" id="2_3" name="Presion_Filtros_As" required placeholder="Entrada/Salida, Ej: 5.2/4.8">
+
+                <label for="2_4">2.4 Condición de Operación de Filtros As:</label>
+                <textarea id="2_4" name="Condicion_Filtros_As" required></textarea>
+            </fieldset>
+
+            <fieldset>
+                <legend>III. Módulo de Osmosis Inversa (OI)</legend>
+                <label for="3_1">3.1 Número de Unidades OI:</label>
+                <input type="number" id="3_1" name="Num_Unidades_OI" required min="0">
+
+                <label for="3_2">3.2 Reemplazo de Membranas de OI (Fecha o Estado):</label>
+                <input type="text" id="3_2" name="Reemplazo_Membranas_OI" required placeholder="Ej: 2024-05-15 o Pendiente">
+
+                <label for="3_3">3.3 Potencia Instalada (Bombas Alta Presión) (kW):</label>
+                <input type="number" id="3_3" name="Potencia_Bombas_AP" step="0.01" required placeholder="Ej: 75.5">
+
+                <label for="3_4">3.4 Caudal de Ingreso y Producto (OI) (m³/h):</label>
+                <input type="text" id="3_4" name="Caudal_OI" required placeholder="Ingreso/Producto, Ej: 120/80">
+            </fieldset>
+
+            <fieldset>
+                <legend>IV. Calidad del Agua</legend>
+                <label for="4_1">4.1 Valor Arsénico (As) (µg/L):</label>
+                <input type="number" id="4_1" name="Valor_Arsenico" step="0.01" required min="0">
+
+                <label for="4_2">4.2 Turbiedad (UNT):</label>
+                <input type="number" id="4_2" name="Turbiedad" step="0.01" required min="0">
+
+                <label for="4_3">4.3 Sólidos Disueltos Totales (SDT) (mg/L):</label>
+                <input type="number" id="4_3" name="SDT" step="0.01" required min="0">
+
+                <label for="4_4">4.4 Valor Manganeso (Mn) (mg/L):</label>
+                <input type="number" id="4_4" name="Valor_Manganeso" step="0.001" required min="0">
+
+                <label for="4_5">4.5 Valor Fierro (Fe) (mg/L):</label>
+                <input type="number" id="4_5" name="Valor_Fierro" step="0.001" required min="0">
+
+                <label for="4_6">4.6 Valor Cloruros (mg/L):</label>
+                <input type="number" id="4_6" name="Valor_Cloruros" step="0.01" required min="0">
+
+                <label for="4_7">4.7 Valor Sulfatos (mg/L):</label>
+                <input type="number" id="4_7" name="Valor_Sulfatos" step="0.01" required min="0">
+            </fieldset>
+
+            <fieldset>
+                <legend>V. Instrumentación y Control</legend>
+                <label for="5_1">5.1 Estado de Telemetría:</label>
+                <textarea id="5_1" name="Estado_Telemetria" required></textarea>
+
+                <label for="5_2">5.2 Estado de Telecontrol:</label>
+                <textarea id="5_2" name="Estado_Telecontrol" required></textarea>
+
+                <label for="5_3">5.3 Medición Nivel Estanque Agua Cruda (Estado):</label>
+                <input type="text" id="5_3" name="Medicion_Nivel_Cruda" required placeholder="Ej: Operativo/Dañado">
+
+                <label for="5_4">5.4 Medición Nivel Estanque de Regulación (Estado):</label>
+                <input type="text" id="5_4" name="Medicion_Nivel_Regulacion" required placeholder="Ej: Operativo/Dañado">
+            </fieldset>
+
+            <fieldset>
+                <legend>VI. Conservación y Mantenimiento</legend>
+                <label for="6_1">6.1 Verificación Tareas de Conservación (Comentarios):</label>
+                <textarea id="6_1" name="Verificacion_Conservacion" required></textarea>
+
+                <label for="6_2">6.2 Módulo de Lavado (Estado):</label>
+                <input type="text" id="6_2" name="Modulo_Lavado_Estado" required placeholder="Ej: Operativo/Fuera de servicio">
+            </fieldset>
+
+            <button type="submit">Enviar Itemizado a ingtecnologica3@gmail.com</button>
+        </form>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('itemizadoForm');
+
+            form.addEventListener('submit', (event) => {
+                // Validación básica antes del envío a Formspree
+                if (!form.checkValidity()) {
+                    // Si hay campos inválidos, previene el envío
+                    event.preventDefault();
+                    alert('Por favor, complete todos los campos obligatorios y revise los formatos.');
+                    // Muestra los errores de validación nativos del navegador
+                    form.reportValidity();
+                    return;
+                }
+
+                // Se permite el envío a Formspree
+                // Formspree se encargará de mostrar un mensaje de éxito/error al usuario
+                console.log("El formulario es válido. Enviando a Formspree...");
+            });
+        });
+    </script>
+</body>
+</html>
